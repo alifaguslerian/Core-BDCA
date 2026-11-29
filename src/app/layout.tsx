@@ -15,6 +15,7 @@ const jetBrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
   variable: "--font-bdca-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -60,11 +61,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+
   return (
     <html
       lang="id"
       className={`${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
+      <head>
+        {supabaseOrigin ? (
+          <link rel="preconnect" href={supabaseOrigin} crossOrigin="anonymous" />
+        ) : null}
+      </head>
       <body className="bg-canvas text-ink antialiased">{children}</body>
     </html>
   );

@@ -31,10 +31,11 @@ export default function LoginPage() {
           <div className="bg-inverse px-6 py-5 text-ink-inverse">
             <div className="flex items-center gap-3">
               <img
-                src="/logo-mark.jpg"
+                src="/logo-mark.webp"
                 alt="Logo BDCA"
-                width={42}
-                height={42}
+                width={40}
+                height={40}
+                decoding="async"
                 className="h-10 w-10 shrink-0 rounded-full border border-white/20 bg-white object-contain p-0.5"
               />
               <div>

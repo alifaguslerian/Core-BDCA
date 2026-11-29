@@ -20,9 +20,31 @@ export default async function DashboardPage() {
 
   const member = await db.query.users.findFirst({
     where: eq(users.id, session.sub),
+    columns: {
+      id: true,
+      role: true,
+      email: true,
+      slug: true,
+      fullName: true,
+      displayName: true,
+      division: true,
+      position: true,
+      batch: true,
+      status: true,
+      bio: true,
+      avatarUrl: true,
+    },
     with: {
       links: {
         orderBy: [asc(memberLinks.sortOrder), asc(memberLinks.createdAt)],
+        columns: {
+          id: true,
+          platform: true,
+          title: true,
+          url: true,
+          sortOrder: true,
+          isVisible: true,
+        },
       },
     },
   });

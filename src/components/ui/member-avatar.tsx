@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 interface MemberAvatarProps {
   src: string | null | undefined;
   name: string;
@@ -28,14 +30,14 @@ export function MemberAvatar({
 
   if (src) {
     return (
-      <img
+      <Image
         src={src}
         alt={name}
         width={px}
         height={px}
-        decoding="async"
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
+        sizes={`${px}px`}
+        quality={80}
+        priority={priority}
         className={`${box} shrink-0 rounded-full border border-line bg-subtle object-cover`}
       />
     );

@@ -64,10 +64,11 @@ export function MemberDashboard({
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
           <div className="flex min-w-0 items-center gap-2">
             <img
-              src="/logo-mark.jpg"
+              src="/logo-mark.webp"
               alt="Logo BDCA"
-              width={34}
-              height={34}
+              width={32}
+              height={32}
+              decoding="async"
               className="h-8 w-8 shrink-0 rounded-full border border-line bg-white object-contain p-0.5"
             />
             <span className="truncate text-sm font-bold tracking-tight text-ink">

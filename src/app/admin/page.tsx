@@ -20,9 +20,31 @@ export default async function AdminPage() {
   const rows = await db.query.users.findMany({
     where: eq(users.role, "member"),
     orderBy: [desc(users.createdAt)],
+    columns: {
+      id: true,
+      email: true,
+      role: true,
+      slug: true,
+      fullName: true,
+      displayName: true,
+      division: true,
+      position: true,
+      batch: true,
+      status: true,
+      bio: true,
+      avatarUrl: true,
+    },
     with: {
       links: {
         orderBy: [asc(memberLinks.sortOrder), asc(memberLinks.createdAt)],
+        columns: {
+          id: true,
+          platform: true,
+          title: true,
+          url: true,
+          sortOrder: true,
+          isVisible: true,
+        },
       },
     },
   });

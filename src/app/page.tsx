@@ -61,10 +61,11 @@ export default async function HomePage() {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <img
-              src="/logo-mark.jpg"
+              src="/logo-mark.webp"
               alt="Logo BDCA"
-              width={34}
-              height={34}
+              width={32}
+              height={32}
+              decoding="async"
               className="h-8 w-8 rounded-full border border-line bg-white object-contain p-0.5"
             />
             <span className="text-sm font-bold tracking-tight text-ink">

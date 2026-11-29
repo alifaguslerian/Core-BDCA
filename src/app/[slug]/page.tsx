@@ -52,10 +52,27 @@ async function getPublicMemberBySlug(rawSlug: string) {
     const db = getDb();
     const member = await db.query.users.findFirst({
       where: and(eq(users.slug, slug), eq(users.role, "member")),
+      columns: {
+        slug: true,
+        fullName: true,
+        displayName: true,
+        division: true,
+        position: true,
+        batch: true,
+        status: true,
+        bio: true,
+        avatarUrl: true,
+      },
       with: {
         links: {
           where: eq(memberLinks.isVisible, true),
           orderBy: [asc(memberLinks.sortOrder), asc(memberLinks.createdAt)],
+          columns: {
+            id: true,
+            platform: true,
+            title: true,
+            url: true,
+          },
         },
       },
     });
@@ -189,10 +206,11 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <img
-                  src="/logo-mark.jpg"
+                  src="/logo-mark.webp"
                   alt="Logo BDCA"
-                  width={34}
-                  height={34}
+                  width={32}
+                  height={32}
+                  decoding="async"
                   className="h-8 w-8 rounded-full border border-white/25 bg-white object-contain p-0.5 shadow-sm"
                 />
                 <div className="leading-tight">
@@ -303,10 +321,12 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
         <footer className="mt-5 flex items-center justify-between px-1 text-xs text-ink-muted">
           <div className="flex items-center gap-2">
             <img
-              src="/logo-mark.jpg"
+              src="/logo-mark.webp"
               alt="Logo BDCA"
               width={20}
               height={20}
+              decoding="async"
+              loading="lazy"
               className="h-5 w-5 rounded-full border border-line bg-white object-contain p-0.5"
             />
             <span className="font-medium text-ink-secondary">BDCA Core</span>
