@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { and, asc, eq, inArray } from "drizzle-orm";
-import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calendar, Layers, ShieldCheck } from "lucide-react";
 import { getMemberPublicUrl } from "@/lib/constants";
 import { getDb, isDatabaseConfigured } from "@/lib/db";
 import { memberLinks, users } from "@/lib/db/schema";
@@ -233,24 +233,22 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                 {member.position}
               </p>
 
-              {/* Structured 2-Cell Organization Strip (no truncation) */}
-              <div className="mt-4 grid w-full grid-cols-[1fr_auto] divide-x divide-line rounded-xl border border-line bg-canvas/85 text-left">
-                <div className="min-w-0 px-3.5 py-2.5">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
-                    Divisi
-                  </p>
-                  <p className="mt-0.5 text-xs font-semibold text-ink">
-                    {member.division}
-                  </p>
-                </div>
-                <div className="px-3.5 py-2.5">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
-                    Periode
-                  </p>
-                  <p className="mt-0.5 whitespace-nowrap font-mono text-xs font-semibold text-ink">
-                    {member.batch}
-                  </p>
-                </div>
+              {/* Balanced Centered Metadata Pills */}
+              <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-ink">
+                  <Layers
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span>{member.division}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-ink-secondary">
+                  <Calendar
+                    className="h-3.5 w-3.5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span>{member.batch}</span>
+                </span>
               </div>
 
               {member.bio ? (
