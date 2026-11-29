@@ -76,8 +76,7 @@ export function AdminWorkspace({
         m.slug.toLowerCase().includes(normalized) ||
         m.email.toLowerCase().includes(normalized) ||
         m.division.toLowerCase().includes(normalized) ||
-        m.position.toLowerCase().includes(normalized) ||
-        (m.memberCode?.toLowerCase().includes(normalized) ?? false)
+        m.position.toLowerCase().includes(normalized)
       );
     });
   }, [members, query, statusFilter, divisionFilter]);

@@ -37,7 +37,6 @@ export const users = pgTable(
     passwordHash: text("password_hash").notNull(),
     role: userRoleEnum("role").notNull().default("member"),
     slug: text("slug").notNull().unique(),
-    memberCode: text("member_code"),
     fullName: text("full_name").notNull(),
     displayName: text("display_name"),
     division: text("division").notNull(),

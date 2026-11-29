@@ -32,7 +32,6 @@ export default async function AdminPage() {
     email: row.email,
     role: row.role,
     slug: row.slug,
-    memberCode: row.memberCode,
     fullName: row.fullName,
     displayName: row.displayName,
     division: row.division,

@@ -24,7 +24,6 @@ interface MemberDashboardProps {
     role: "admin" | "member";
     email: string;
     slug: string;
-    memberCode: string | null;
     fullName: string;
     displayName: string | null;
     division: string;
@@ -158,14 +157,6 @@ export function MemberDashboard({
                   <dt className="text-ink-muted">Angkatan</dt>
                   <dd className="font-semibold text-ink">{member.batch}</dd>
                 </div>
-                {member.memberCode ? (
-                  <div className="flex justify-between gap-3">
-                    <dt className="text-ink-muted">Kode</dt>
-                    <dd className="font-mono font-semibold text-accent">
-                      {member.memberCode}
-                    </dd>
-                  </div>
-                ) : null}
               </dl>
 
               <div className="mt-5 border-t border-line pt-4">

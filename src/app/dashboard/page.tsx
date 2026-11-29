@@ -38,7 +38,6 @@ export default async function DashboardPage() {
         role: member.role,
         email: member.email,
         slug: member.slug,
-        memberCode: member.memberCode,
         fullName: member.fullName,
         displayName: member.displayName,
         division: member.division,

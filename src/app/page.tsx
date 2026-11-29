@@ -27,7 +27,6 @@ async function getPublicMembers(): Promise<PublicDirectoryMember[]> {
         slug: true,
         fullName: true,
         displayName: true,
-        memberCode: true,
         division: true,
         position: true,
         batch: true,

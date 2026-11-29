@@ -34,6 +34,9 @@ function createDb(): DatabaseInstance {
 }
 
 export function getDb(): DatabaseInstance {
+  if (process.env.NODE_ENV !== "production") {
+    return createDb();
+  }
   if (!globalForDb.bdcaDb) {
     globalForDb.bdcaDb = createDb();
   }

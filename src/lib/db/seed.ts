@@ -115,7 +115,6 @@ async function seedAdmin() {
         passwordHash,
         role: "admin",
         slug: adminSlug,
-        memberCode: "BDCA-ADMIN",
         fullName: adminName,
         displayName: adminName,
         division: "Core Management",

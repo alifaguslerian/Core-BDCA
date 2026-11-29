@@ -33,7 +33,6 @@ export interface AdminMemberDTO {
   email: string;
   role: "admin" | "member";
   slug: string;
-  memberCode: string | null;
   fullName: string;
   displayName: string | null;
   division: string;
@@ -418,23 +417,6 @@ export function MemberModal({
             </div>
 
             <div className="space-y-1.5">
-              <label
-                htmlFor="memberCode"
-                className="block text-sm font-medium text-ink"
-              >
-                Kode Anggota (Opsional)
-              </label>
-              <input
-                id="memberCode"
-                name="memberCode"
-                type="text"
-                defaultValue={member?.memberCode ?? ""}
-                placeholder="Contoh: BDCA-24-001"
-                className="h-10 w-full rounded-md border border-line bg-surface px-3 font-mono text-sm text-ink placeholder:font-sans placeholder:text-ink-muted"
-              />
-            </div>
-
-            <div className="space-y-1.5 sm:col-span-2">
               <label
                 htmlFor="status"
                 className="block text-sm font-medium text-ink"

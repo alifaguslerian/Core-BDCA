@@ -55,12 +55,6 @@ export const createMemberSchema = z.object({
     .min(8, "Password minimal 8 karakter.")
     .max(128, "Password maksimal 128 karakter."),
   slug: slugSchema,
-  memberCode: z
-    .string()
-    .trim()
-    .max(32, "Kode anggota maksimal 32 karakter.")
-    .optional()
-    .transform((v) => (v && v.length > 0 ? v : null)),
   fullName: z
     .string()
     .trim()
@@ -88,12 +82,6 @@ export const updateMemberByAdminSchema = z.object({
   id: z.string().uuid("ID anggota tidak valid."),
   email: z.string().trim().toLowerCase().email("Format email tidak valid."),
   slug: slugSchema,
-  memberCode: z
-    .string()
-    .trim()
-    .max(32, "Kode anggota maksimal 32 karakter.")
-    .optional()
-    .transform((v) => (v && v.length > 0 ? v : null)),
   fullName: z
     .string()
     .trim()

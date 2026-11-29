@@ -11,7 +11,6 @@ export interface PublicDirectoryMember {
   slug: string;
   fullName: string;
   displayName: string | null;
-  memberCode: string | null;
   division: string;
   position: string;
   batch: string;
@@ -48,8 +47,7 @@ export function DirectoryList({
         m.fullName.toLowerCase().includes(q) ||
         (m.displayName?.toLowerCase().includes(q) ?? false) ||
         m.division.toLowerCase().includes(q) ||
-        m.position.toLowerCase().includes(q) ||
-        (m.memberCode?.toLowerCase().includes(q) ?? false)
+        m.position.toLowerCase().includes(q)
       );
     });
   }, [members, query, statusFilter, divisionFilter, batchFilter]);
