@@ -2,20 +2,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { and, asc, eq, inArray } from "drizzle-orm";
-import { ArrowLeft, ArrowUpRight, Calendar, Layers, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { getMemberPublicUrl } from "@/lib/constants";
 import { getDb, isDatabaseConfigured } from "@/lib/db";
 import { memberLinks, users } from "@/lib/db/schema";
 import { isReservedSlug, isSafeUrl } from "@/lib/validation";
 import { MemberAvatar } from "@/components/ui/member-avatar";
 import { PlatformIcon } from "@/components/ui/platform-icon";
-import { StatusBadge } from "@/components/ui/status-badge";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
 
 interface ProfilePageProps {
   params: Promise<{ slug: string }>;
+}
+
+function getShortDivisionLabel(division: string): string {
+  const normalized = division.trim().toLowerCase();
+  if (normalized === "software development") return "Software Dev";
+  if (normalized.startsWith("education & research")) return "Edu & Research";
+  if (normalized === "creative & branding") return "Creative";
+  if (normalized.startsWith("public relations")) return "Public Relations";
+  return division.trim();
 }
 
 function getReadableUrlLabel(rawUrl: string): string {
@@ -192,11 +200,15 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                     BINA DARMA CYBER ARMY
                   </span>
                   <span className="block text-[10px] font-medium text-sky-200/90">
-                    Official Core Member
+                    {member.status === "alumni"
+                      ? "Alumni Core Member"
+                      : "Official Core Member"}
                   </span>
                 </div>
               </div>
-              <StatusBadge status={member.status} />
+              <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                {getShortDivisionLabel(member.division)}
+              </span>
             </div>
           </div>
 
@@ -233,26 +245,8 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                 {member.position}
               </p>
 
-              {/* Balanced Centered Metadata Pills */}
-              <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-ink">
-                  <Layers
-                    className="h-3.5 w-3.5 shrink-0 text-accent"
-                    aria-hidden="true"
-                  />
-                  <span>{member.division}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-ink-secondary">
-                  <Calendar
-                    className="h-3.5 w-3.5 shrink-0 text-accent"
-                    aria-hidden="true"
-                  />
-                  <span>{member.batch}</span>
-                </span>
-              </div>
-
               {member.bio ? (
-                <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-ink-secondary">
+                <p className="mt-3.5 max-w-[34ch] text-sm leading-relaxed text-ink-secondary">
                   {member.bio}
                 </p>
               ) : null}
