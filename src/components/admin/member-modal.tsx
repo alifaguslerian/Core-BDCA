@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Plus, Trash2, X } from "lucide-react";
+import { Lock, Plus, Trash2, Unlock, X } from "lucide-react";
 import {
   adminCreateLinkAction,
   adminDeleteLinkAction,
@@ -72,6 +72,7 @@ export function MemberModal({
   const [fullName, setFullName] = useState(member?.fullName ?? "");
   const [slug, setSlug] = useState(member?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(mode === "edit");
+  const [slugUnlocked, setSlugUnlocked] = useState(mode === "create");
   const [error, setError] = useState<string | null>(null);
   const [linkError, setLinkError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -90,6 +91,18 @@ export function MemberModal({
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+
+    if (
+      mode === "edit" &&
+      member &&
+      slug.trim().toLowerCase() !== member.slug.trim().toLowerCase()
+    ) {
+      const confirmed = window.confirm(
+        `PERINGATAN QR LANYARD:\n\nMengubah URL Slug dari "/${member.slug}" menjadi "/${slug.trim().toLowerCase()}" akan membuat QR Code lanyard yang sudah dicetak TIDAK BERFUNGSI.\n\nYakin ingin tetap mengubah slug?`
+      );
+      if (!confirmed) return;
+    }
+
     const formData = new FormData(event.currentTarget);
 
     startTransition(async () => {
@@ -210,13 +223,49 @@ export function MemberModal({
             </div>
 
             <div className="space-y-1.5">
-              <label
-                htmlFor="slug"
-                className="block text-sm font-medium text-ink"
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="slug"
+                  className="block text-sm font-medium text-ink"
+                >
+                  URL Slug <span className="text-accent">*</span>
+                </label>
+                {mode === "edit" ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (slugUnlocked && member) {
+                        setSlug(member.slug);
+                        setSlugUnlocked(false);
+                      } else {
+                        setSlugUnlocked(true);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-muted transition-colors hover:text-accent"
+                  >
+                    {slugUnlocked ? (
+                      <>
+                        <Lock className="h-3 w-3" aria-hidden="true" />
+                        <span>Kunci &amp; batal ubah</span>
+                      </>
+                    ) : (
+                      <>
+                        <Unlock className="h-3 w-3" aria-hidden="true" />
+                        <span>Buka kunci</span>
+                      </>
+                    )}
+                  </button>
+                ) : null}
+              </div>
+              <div
+                className={`flex items-center rounded-md border ${
+                  !slugUnlocked
+                    ? "border-line bg-canvas"
+                    : mode === "edit"
+                      ? "border-amber-400 bg-amber-50/40"
+                      : "border-line bg-surface"
+                }`}
               >
-                URL Slug <span className="text-accent">*</span>
-              </label>
-              <div className="flex items-center rounded-md border border-line bg-surface">
                 <span className="border-r border-line bg-subtle px-2.5 py-2 font-mono text-xs text-ink-muted">
                   /
                 </span>
@@ -225,15 +274,32 @@ export function MemberModal({
                   name="slug"
                   type="text"
                   required
+                  readOnly={!slugUnlocked}
                   value={slug}
                   onChange={(e) => {
+                    if (!slugUnlocked) return;
                     setSlugTouched(true);
                     setSlug(e.target.value.toLowerCase());
                   }}
                   placeholder="nama-anggota"
-                  className="h-10 w-full rounded-r-md bg-transparent px-2.5 font-mono text-sm text-ink placeholder:text-ink-muted"
+                  className={`h-10 w-full rounded-r-md bg-transparent px-2.5 font-mono text-sm placeholder:text-ink-muted ${
+                    !slugUnlocked
+                      ? "cursor-not-allowed text-ink-muted"
+                      : "text-ink"
+                  }`}
                 />
               </div>
+              {mode === "edit" ? (
+                <p
+                  className={`text-[11px] leading-snug ${
+                    slugUnlocked ? "font-medium text-amber-700" : "text-ink-muted"
+                  }`}
+                >
+                  {slugUnlocked
+                    ? "Hati-hati: mengubah slug akan memutus QR Code lanyard yang sudah dicetak."
+                    : "Terkunci otomatis agar QR Code lanyard tidak sengaja berubah."}
+                </p>
+              ) : null}
             </div>
 
             <div className="space-y-1.5">
