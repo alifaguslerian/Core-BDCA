@@ -57,11 +57,11 @@ export const USER_ROLES = ["admin", "member"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const SUGGESTED_DIVISIONS = [
-  "BPH (Badan Pengurus Harian)",
-  "Education & Research (Cyber Security / CTF)",
+  "Core Leadership",
+  "Education & Research",
   "Software Development",
   "Creative & Branding",
-  "Public Relations & Partnership",
+  "Public Relations",
 ] as const;
 
 export function getSiteUrl(): string {
