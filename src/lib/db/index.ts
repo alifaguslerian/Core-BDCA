@@ -21,8 +21,8 @@ function createDb(): DatabaseInstance {
     globalForDb.bdcaPgClient ??
     postgres(connectionString, {
       prepare: false,
-      max: 10,
-      idle_timeout: 20,
+      max: 3,
+      idle_timeout: 10,
       connect_timeout: 10,
     });
 
