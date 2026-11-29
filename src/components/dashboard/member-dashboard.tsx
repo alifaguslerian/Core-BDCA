@@ -62,33 +62,25 @@ export function MemberDashboard({
   return (
     <div className="bdca-backdrop min-h-dvh">
       <header className="bg-transparent">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
+          <div className="flex min-w-0 items-center gap-2">
             <img
               src="/logo-mark.jpg"
               alt="Logo BDCA"
-              width={38}
-              height={38}
-              className="h-9 w-9 rounded-full border border-line bg-white object-contain p-0.5"
+              width={34}
+              height={34}
+              className="h-8 w-8 shrink-0 rounded-full border border-line bg-white object-contain p-0.5"
             />
-            <div className="leading-tight">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold tracking-tight text-ink">
-                  BDCA Core
-                </span>
-                <span className="rounded-md border border-accent-border bg-accent-subtle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
-                  Portal Anggota
-                </span>
-              </div>
-              <p className="mt-0.5 text-[11px] text-ink-muted">{member.email}</p>
-            </div>
+            <span className="truncate text-sm font-bold tracking-tight text-ink">
+              Dashboard<span className="hidden sm:inline"> Anggota</span>
+            </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {member.role === "admin" ? (
               <Link
                 href="/admin"
-                className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-line bg-surface px-3 text-xs font-semibold text-ink hover:bg-canvas"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-line bg-surface px-2.5 text-xs font-semibold text-ink hover:bg-subtle sm:px-3"
               >
                 <Shield className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                 <span>Admin</span>
@@ -97,42 +89,31 @@ export function MemberDashboard({
             <Link
               href={`/${member.slug}`}
               target="_blank"
-              className="bdca-btn-primary inline-flex h-9 items-center gap-1.5 rounded-[10px] px-3.5 text-xs font-bold"
+              className="bdca-btn-primary inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-xs font-bold sm:px-3.5"
             >
-              <span>Lihat Profil Publik</span>
+              <span className="sm:hidden">Profil</span>
+              <span className="hidden sm:inline">Lihat Profil</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-line bg-surface px-3 text-xs font-semibold text-ink-secondary transition-colors hover:border-line-strong hover:bg-canvas hover:text-ink"
+                aria-label="Keluar"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-xs font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink sm:px-3"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Keluar</span>
+                <span className="hidden sm:inline">Keluar</span>
               </button>
             </form>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="mb-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-            Dashboard Self-Service Anggota
-          </p>
-          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            Halo, {member.displayName || member.fullName}
-          </h1>
-          <p className="mt-1 text-sm text-ink-secondary">
-            Perbarui foto profil, bio singkat, dan daftar tautan yang tampil
-            saat QR Code lanyard Anda di-scan.
-          </p>
-        </div>
-
+      <main className="mx-auto max-w-5xl px-4 pb-12 pt-3 sm:px-6">
         {feedback ? (
           <div
             role="status"
-            className={`mb-6 flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium ${
+            className={`mb-5 flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-medium ${
               feedback.type === "success"
                 ? "border-[var(--status-active-border)] bg-[var(--status-active-bg)] text-[var(--status-active-text)]"
                 : "border-[var(--status-inactive-border)] bg-[var(--status-inactive-bg)] text-[var(--status-inactive-text)]"
@@ -142,7 +123,7 @@ export function MemberDashboard({
             <button
               type="button"
               onClick={() => setFeedback(null)}
-              className="text-xs font-semibold underline underline-offset-2"
+              className="text-xs font-semibold underline"
             >
               Tutup
             </button>
@@ -150,138 +131,97 @@ export function MemberDashboard({
         ) : null}
 
         <div className="grid items-start gap-6 lg:grid-cols-12">
-          {/* LEFT COLUMN: Official Read-Only Identity Card + QR Downloads */}
-          <aside className="space-y-5 lg:col-span-5">
-            <section className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_10px_28px_-16px_rgba(16,27,49,0.12)]">
-              <div className="bg-inverse px-5 py-4 text-white">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Lock
-                      className="h-3.5 w-3.5 text-sky-300"
-                      aria-hidden="true"
-                    />
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-sky-300">
-                      Identitas Resmi · Read-Only
-                    </span>
-                  </div>
-                  <StatusBadge status={member.status} />
-                </div>
-                <p className="mt-1.5 text-base font-bold text-white">
-                  {member.fullName}
-                </p>
-                <p className="text-xs text-slate-300">
-                  Dikelola oleh Admin BDCA
-                </p>
+          {/* LEFT: Clean Read-Only Official Info & QR */}
+          <aside className="lg:col-span-4">
+            <section className="rounded-2xl border border-line bg-surface p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
+                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Data Resmi BDCA</span>
+                </span>
+                <StatusBadge status={member.status} />
               </div>
 
-              <div className="p-5">
-                <dl className="grid grid-cols-2 gap-4 text-sm">
-                  <div className="col-span-2">
-                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                      Divisi
-                    </dt>
-                    <dd className="mt-1 font-semibold text-ink">
-                      {member.division}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                      Jabatan
-                    </dt>
-                    <dd className="mt-1 font-semibold text-ink">
-                      {member.position}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                      Angkatan / Kode
-                    </dt>
-                    <dd className="mt-1 font-semibold text-ink">
-                      {member.batch}
-                      {member.memberCode ? (
-                        <span className="ml-1.5 font-mono text-xs text-accent">
-                          ({member.memberCode})
-                        </span>
-                      ) : null}
-                    </dd>
-                  </div>
-                </dl>
+              <h1 className="mt-3 text-lg font-bold tracking-tight text-ink">
+                {member.fullName}
+              </h1>
+              <p className="text-xs text-ink-secondary">{member.position}</p>
 
-                <div className="mt-5 border-t border-line pt-4">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                    URL Profil &amp; QR Lanyard Pribadi
-                  </p>
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-line bg-canvas px-3 py-2">
-                    <span className="truncate font-mono text-xs text-ink-secondary">
-                      {publicUrl}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleCopyUrl}
-                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-accent hover:text-accent-hover"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[var(--status-active-text)]" />
-                          <span>Disalin</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Salin</span>
-                        </>
-                      )}
-                    </button>
+              <dl className="mt-4 space-y-2.5 border-t border-line pt-4 text-xs">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-ink-muted">Divisi</dt>
+                  <dd className="text-right font-semibold text-ink">
+                    {member.division}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-ink-muted">Angkatan</dt>
+                  <dd className="font-semibold text-ink">{member.batch}</dd>
+                </div>
+                {member.memberCode ? (
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-ink-muted">Kode</dt>
+                    <dd className="font-mono font-semibold text-accent">
+                      {member.memberCode}
+                    </dd>
                   </div>
+                ) : null}
+              </dl>
 
-                  <div className="mt-3 grid grid-cols-2 gap-2">
-                    <a
-                      href={`/api/qr/${encodeURIComponent(member.slug)}?format=svg`}
-                      download={`bdca-qr-${member.slug}.svg`}
-                      className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:border-accent hover:bg-accent-subtle hover:text-accent"
-                    >
-                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Unduh QR SVG</span>
-                    </a>
-                    <a
-                      href={`/api/qr/${encodeURIComponent(member.slug)}?format=png`}
-                      download={`bdca-qr-${member.slug}.png`}
-                      className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:border-accent hover:bg-accent-subtle hover:text-accent"
-                    >
-                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Unduh QR PNG</span>
-                    </a>
-                  </div>
+              <div className="mt-5 border-t border-line pt-4">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-line bg-canvas px-2.5 py-2">
+                  <span className="truncate font-mono text-[11px] text-ink-secondary">
+                    {publicUrl}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyUrl}
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-accent hover:underline"
+                  >
+                    {copied ? (
+                      <Check className="h-3.5 w-3.5 text-[var(--status-active-text)]" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                    <span>{copied ? "Disalin" : "Salin"}</span>
+                  </button>
+                </div>
+
+                <div className="mt-2.5 grid grid-cols-2 gap-2">
+                  <a
+                    href={`/api/qr/${encodeURIComponent(member.slug)}?format=svg`}
+                    download={`bdca-qr-${member.slug}.svg`}
+                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface text-xs font-semibold text-ink hover:bg-canvas"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>QR SVG</span>
+                  </a>
+                  <a
+                    href={`/api/qr/${encodeURIComponent(member.slug)}?format=png`}
+                    download={`bdca-qr-${member.slug}.png`}
+                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface text-xs font-semibold text-ink hover:bg-canvas"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>QR PNG</span>
+                  </a>
                 </div>
               </div>
             </section>
           </aside>
 
-          {/* RIGHT COLUMN: Editable Profile & Links Manager */}
-          <div className="space-y-6 lg:col-span-7">
-            <section className="rounded-2xl border border-line bg-surface p-6 shadow-[0_8px_24px_-16px_rgba(16,27,49,0.08)]">
-              <div className="mb-5 flex items-center justify-between gap-2 border-b border-line pb-4">
-                <div>
-                  <h2 className="text-base font-bold text-ink">
-                    Profil Publik
-                  </h2>
-                  <p className="text-xs text-ink-muted">
-                    Foto profil, display name, dan bio dapat diubah kapan saja.
-                  </p>
-                </div>
-                <span className="rounded-md bg-accent-subtle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
-                  Dapat Diedit
-                </span>
-              </div>
-
-              <div className="mb-6 border-b border-line pb-6">
+          {/* RIGHT: Clean Editable Profile + Links */}
+          <div className="space-y-5 lg:col-span-8">
+            <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+              <h2 className="mb-4 text-base font-bold text-ink">
+                Edit Profil Publik
+              </h2>
+              <div className="mb-5 border-b border-line pb-5">
                 <AvatarUploader
                   initialAvatarUrl={member.avatarUrl}
                   displayName={member.displayName || member.fullName}
                   onStatusChange={setFeedback}
                 />
               </div>
-
               <ProfileEditor
                 fullName={member.fullName}
                 initialDisplayName={member.displayName}
@@ -290,21 +230,13 @@ export function MemberDashboard({
               />
             </section>
 
-            <section className="rounded-2xl border border-line bg-surface p-6 shadow-[0_8px_24px_-16px_rgba(16,27,49,0.08)]">
-              <div className="mb-4 flex items-center justify-between gap-2 border-b border-line pb-4">
-                <div>
-                  <h2 className="text-base font-bold text-ink">
-                    Daftar Tautan
-                  </h2>
-                  <p className="text-xs text-ink-muted">
-                    Tautan sosial media, GitHub, atau portofolio pada halaman /
-                    {member.slug}.
-                  </p>
-                </div>
-                <span className="rounded-md bg-accent-subtle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
-                  {links.length} Tautan
-                </span>
-              </div>
+            <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+              <h2 className="mb-1 text-base font-bold text-ink">
+                Daftar Tautan
+              </h2>
+              <p className="mb-4 text-xs text-ink-muted">
+                Tautan yang tampil saat QR Code lanyard Anda di-scan.
+              </p>
               <LinksManager links={links} onStatusChange={setFeedback} />
             </section>
           </div>

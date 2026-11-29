@@ -65,20 +65,6 @@ export function AdminWorkspace({
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [members]);
 
-  const counts = useMemo(() => {
-    let active = 0;
-    let alumni = 0;
-    let inactive = 0;
-    let totalLinks = 0;
-    for (const m of members) {
-      if (m.status === "active") active++;
-      else if (m.status === "alumni") alumni++;
-      else inactive++;
-      totalLinks += m.links.length;
-    }
-    return { total: members.length, active, alumni, inactive, totalLinks };
-  }, [members]);
-
   const filteredMembers = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return members.filter((m) => {
@@ -123,40 +109,37 @@ export function AdminWorkspace({
   return (
     <div className="bdca-backdrop min-h-dvh">
       <header className="bg-transparent">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
+          <div className="flex items-center gap-2.5">
             <img
               src="/logo-mark.jpg"
               alt="Logo BDCA"
-              width={38}
-              height={38}
-              className="h-9 w-9 rounded-full border border-line bg-white object-contain p-0.5"
+              width={34}
+              height={34}
+              className="h-8 w-8 rounded-full border border-line bg-white object-contain p-0.5"
             />
-            <div className="leading-tight">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold tracking-tight text-ink">
-                  BDCA Core
-                </span>
-                <span className="rounded-md bg-inverse px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                  Admin Panel
-                </span>
-              </div>
-              <p className="mt-0.5 text-[11px] text-ink-muted">{adminEmail}</p>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-bold tracking-tight text-ink">
+                BDCA Admin
+              </span>
+              <span className="hidden text-xs text-ink-muted sm:inline">
+                · {adminEmail}
+              </span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-line bg-surface px-3.5 text-xs font-semibold text-ink transition-colors hover:border-line-strong hover:bg-canvas"
+              className="inline-flex h-9 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:bg-subtle"
             >
-              <span>Direktori Publik</span>
+              <span>Direktori</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
             </Link>
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-line bg-surface px-3.5 text-xs font-semibold text-ink-secondary transition-colors hover:border-line-strong hover:bg-canvas hover:text-ink"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Keluar</span>
@@ -166,73 +149,32 @@ export function AdminWorkspace({
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        {/* Page Heading */}
-        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-              Kontrol Organisasi &amp; Lanyard QR
-            </p>
-            <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Manajemen Anggota Inti
+      <main className="mx-auto max-w-5xl px-4 pb-12 pt-3 sm:px-6">
+        {/* Clean single header + primary action */}
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-baseline gap-2.5">
+            <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+              Anggota Core
             </h1>
-            <p className="mt-1 text-sm text-ink-secondary">
-              Kelola akun login, identitas resmi BDCA, moderasi tautan, dan
-              cetak QR Code lanyard untuk setiap anggota.
-            </p>
+            <span className="font-mono text-xs text-ink-muted">
+              ({members.length})
+            </span>
           </div>
 
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="bdca-btn-primary inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[10px] px-5 text-sm font-bold"
+            className="bdca-btn-primary inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-bold sm:text-sm"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Tambah Anggota</span>
           </button>
         </div>
 
-        {/* Clean 3-column architectural summary strip matching oprec.bidarcyberarmy.org */}
-        <div className="mb-6 grid divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div className="p-4 sm:p-5">
-            <p className="font-mono text-[11px] font-semibold text-accent">01</p>
-            <p className="mt-1 text-xs font-semibold text-ink-muted">
-              Total Anggota Terdaftar
-            </p>
-            <p className="mt-1 text-2xl font-bold tracking-tight text-ink">
-              {counts.total}
-            </p>
-          </div>
-          <div className="p-4 sm:p-5">
-            <p className="font-mono text-[11px] font-semibold text-accent">02</p>
-            <p className="mt-1 text-xs font-semibold text-ink-muted">
-              Status Keanggotaan
-            </p>
-            <p className="mt-1 text-sm font-semibold text-ink">
-              <span className="text-[var(--status-active-text)]">
-                {counts.active} Aktif
-              </span>
-              <span className="mx-2 text-line-strong">·</span>
-              <span className="text-ink-secondary">{counts.alumni} Alumni</span>
-              <span className="mx-2 text-line-strong">·</span>
-              <span className="text-ink-muted">{counts.inactive} Nonaktif</span>
-            </p>
-          </div>
-          <div className="p-4 sm:p-5">
-            <p className="font-mono text-[11px] font-semibold text-accent">03</p>
-            <p className="mt-1 text-xs font-semibold text-ink-muted">
-              Tautan &amp; Divisi Tercatat
-            </p>
-            <p className="mt-1 text-sm font-semibold text-ink">
-              {counts.totalLinks} tautan publik · {divisions.length} divisi
-            </p>
-          </div>
-        </div>
-
         {feedback ? (
           <div
             role="status"
-            className={`mb-5 flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium ${
+            className={`mb-4 flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-medium ${
               feedback.type === "success"
                 ? "border-[var(--status-active-border)] bg-[var(--status-active-bg)] text-[var(--status-active-text)]"
                 : "border-[var(--status-inactive-border)] bg-[var(--status-inactive-bg)] text-[var(--status-inactive-text)]"
@@ -242,192 +184,268 @@ export function AdminWorkspace({
             <button
               type="button"
               onClick={() => setFeedback(null)}
-              className="text-xs font-semibold underline underline-offset-2"
+              className="text-xs font-semibold underline"
             >
               Tutup
             </button>
           </div>
         ) : null}
 
-        {/* Filter Toolbar */}
-        <div className="mb-4 grid gap-2.5 rounded-xl border border-line bg-surface p-3 sm:grid-cols-12">
-          <div className="relative sm:col-span-6">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Cari nama, slug, email, kode, atau jabatan..."
-              aria-label="Cari anggota"
-              className="h-10 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface"
-            />
+        {/* Single Unified Table Card with built-in compact filter bar */}
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+          <div className="flex flex-col gap-2.5 border-b border-line p-3.5 sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Cari nama, slug, email, atau jabatan..."
+                aria-label="Cari anggota"
+                className="h-9 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface"
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <select
+                aria-label="Filter divisi"
+                value={divisionFilter}
+                onChange={(e) => setDivisionFilter(e.target.value)}
+                className="h-9 rounded-lg border border-line bg-canvas px-2.5 text-xs font-medium text-ink"
+              >
+                <option value="all">Semua Divisi</option>
+                {divisions.map((div) => (
+                  <option key={div} value={div}>
+                    {div}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Filter status"
+                value={statusFilter}
+                onChange={(e) =>
+                  setStatusFilter(e.target.value as "all" | MemberStatus)
+                }
+                className="h-9 rounded-lg border border-line bg-canvas px-2.5 text-xs font-medium text-ink"
+              >
+                <option value="all">Semua Status</option>
+                {MEMBER_STATUSES.map((st) => (
+                  <option key={st} value={st}>
+                    {STATUS_LABELS[st]}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          <select
-            aria-label="Filter divisi"
-            value={divisionFilter}
-            onChange={(e) => setDivisionFilter(e.target.value)}
-            className="h-10 rounded-lg border border-line bg-canvas px-3 text-xs font-semibold text-ink sm:col-span-3"
-          >
-            <option value="all">Semua Divisi</option>
-            {divisions.map((div) => (
-              <option key={div} value={div}>
-                {div}
-              </option>
-            ))}
-          </select>
-
-          <select
-            aria-label="Filter status"
-            value={statusFilter}
-            onChange={(e) =>
-              setStatusFilter(e.target.value as "all" | MemberStatus)
-            }
-            className="h-10 rounded-lg border border-line bg-canvas px-3 text-xs font-semibold text-ink sm:col-span-3"
-          >
-            <option value="all">Semua Status</option>
-            {MEMBER_STATUSES.map((st) => (
-              <option key={st} value={st}>
-                {STATUS_LABELS[st]}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {filteredMembers.length === 0 ? (
-          <div className="rounded-2xl border border-line bg-surface px-6 py-14 text-center">
-            <p className="text-sm font-semibold text-ink">
-              {members.length === 0
-                ? "Belum ada anggota core yang terdaftar."
-                : "Tidak ada anggota yang cocok dengan filter pencarian."}
-            </p>
-            <p className="mt-1 text-xs text-ink-muted">
-              {members.length === 0
-                ? 'Klik "Tambah Anggota" untuk membuat akun dan QR Code lanyard pertama.'
-                : "Ubah kata kunci atau reset filter divisi dan status."}
-            </p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto rounded-2xl border border-line bg-surface shadow-[0_8px_24px_-16px_rgba(16,27,49,0.1)]">
-            <table className="w-full min-w-[780px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-line bg-canvas/80 text-[11px] font-bold uppercase tracking-wider text-ink-muted">
-                  <th className="px-5 py-3.5">Anggota</th>
-                  <th className="px-4 py-3.5">Profil &amp; Slug</th>
-                  <th className="px-4 py-3.5">Divisi &amp; Jabatan</th>
-                  <th className="px-4 py-3.5">Status</th>
-                  <th className="px-5 py-3.5 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
+          {filteredMembers.length === 0 ? (
+            <div className="px-6 py-12 text-center">
+              <p className="text-sm font-semibold text-ink">
+                {members.length === 0
+                  ? "Belum ada anggota terdaftar."
+                  : "Tidak ada anggota yang cocok."}
+              </p>
+              <p className="mt-1 text-xs text-ink-muted">
+                {members.length === 0
+                  ? 'Klik "Tambah Anggota" untuk membuat akun dan QR pertama.'
+                  : "Ubah kata kunci atau filter di atas."}
+              </p>
+            </div>
+          ) : (
+            <>
+              {/* Mobile stacked cards (no horizontal scroll on phones) */}
+              <ul className="divide-y divide-line md:hidden">
                 {filteredMembers.map((member) => (
-                  <tr
-                    key={member.id}
-                    className="transition-colors hover:bg-canvas/70"
-                  >
-                    <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-3">
+                  <li key={member.id} className="space-y-3 p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-3">
                         <MemberAvatar
                           src={member.avatarUrl}
                           name={member.fullName}
                           size="sm"
                         />
                         <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="truncate font-semibold text-ink">
-                              {member.fullName}
-                            </span>
-                            {member.memberCode ? (
-                              <span className="rounded-md border border-accent-border bg-accent-subtle px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
-                                {member.memberCode}
-                              </span>
-                            ) : null}
-                          </div>
+                          <p className="truncate text-sm font-semibold text-ink">
+                            {member.fullName}
+                          </p>
                           <p className="truncate text-xs text-ink-muted">
                             {member.email}
                           </p>
                         </div>
                       </div>
-                    </td>
+                      <StatusBadge status={member.status} />
+                    </div>
 
-                    <td className="px-4 py-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="text-ink-secondary">
+                        <span className="font-medium text-ink">
+                          {member.division}
+                        </span>{" "}
+                        · {member.position} ({member.batch})
+                      </div>
                       <Link
                         href={`/${member.slug}`}
                         target="_blank"
-                        className="inline-flex items-center gap-1 font-mono text-xs font-medium text-accent hover:underline"
+                        className="inline-flex items-center gap-1 font-mono text-accent hover:underline"
                       >
                         <span>/{member.slug}</span>
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                       </Link>
-                      <p className="mt-0.5 text-xs text-ink-muted">
-                        {member.links.length} tautan
-                      </p>
-                    </td>
+                    </div>
 
-                    <td className="px-4 py-3.5">
-                      <p className="font-semibold text-ink">
-                        {member.division}
-                      </p>
-                      <p className="text-xs text-ink-secondary">
-                        {member.position} · Angkatan {member.batch}
-                      </p>
-                    </td>
-
-                    <td className="px-4 py-3.5">
-                      <StatusBadge status={member.status} />
-                    </td>
-
-                    <td className="px-5 py-3.5">
-                      <div className="flex items-center justify-end gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setQrMember(member)}
-                          title="Preview & Download QR Code"
-                          aria-label={`QR Code ${member.fullName}`}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-accent-border bg-accent-subtle px-2.5 text-xs font-semibold text-accent transition-colors hover:border-accent hover:bg-accent hover:text-white"
-                        >
-                          <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>QR</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingMemberId(member.id)}
-                          title="Edit anggota & moderasi tautan"
-                          aria-label={`Edit ${member.fullName}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary transition-colors hover:border-line-strong hover:bg-canvas hover:text-ink"
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setResetMember(member)}
-                          title="Reset password"
-                          aria-label={`Reset password ${member.fullName}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary transition-colors hover:border-line-strong hover:bg-canvas hover:text-ink"
-                        >
-                          <KeyRound className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isPending}
-                          onClick={() => handleDelete(member)}
-                          title="Hapus anggota"
-                          aria-label={`Hapus ${member.fullName}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary transition-colors hover:border-red-200 hover:bg-red-50 hover:text-[var(--danger)] disabled:opacity-40"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+                    <div className="grid grid-cols-4 gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setQrMember(member)}
+                        className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-accent-border bg-accent-subtle text-xs font-semibold text-accent"
+                      >
+                        <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>QR</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingMemberId(member.id)}
+                        className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-line bg-surface text-xs font-medium text-ink-secondary"
+                      >
+                        <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setResetMember(member)}
+                        className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-line bg-surface text-xs font-medium text-ink-secondary"
+                      >
+                        <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Reset</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isPending}
+                        onClick={() => handleDelete(member)}
+                        className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-line bg-surface text-xs font-medium text-[var(--danger)] disabled:opacity-40"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+              </ul>
+
+              {/* Desktop table */}
+              <div className="hidden overflow-x-auto md:block">
+                <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-line bg-canvas/60 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                    <th className="px-4 py-3">Anggota</th>
+                    <th className="px-4 py-3">Slug</th>
+                    <th className="px-4 py-3">Divisi &amp; Jabatan</th>
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {filteredMembers.map((member) => (
+                    <tr
+                      key={member.id}
+                      className="transition-colors hover:bg-canvas/50"
+                    >
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          <MemberAvatar
+                            src={member.avatarUrl}
+                            name={member.fullName}
+                            size="sm"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate font-semibold text-ink">
+                              {member.fullName}
+                            </p>
+                            <p className="truncate text-xs text-ink-muted">
+                              {member.email}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+
+                      <td className="px-4 py-3">
+                        <Link
+                          href={`/${member.slug}`}
+                          target="_blank"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+                        >
+                          <span>/{member.slug}</span>
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        </Link>
+                      </td>
+
+                      <td className="px-4 py-3">
+                        <p className="font-medium text-ink">
+                          {member.division}
+                        </p>
+                        <p className="text-xs text-ink-muted">
+                          {member.position} · {member.batch}
+                        </p>
+                      </td>
+
+                      <td className="px-4 py-3">
+                        <StatusBadge status={member.status} />
+                      </td>
+
+                      <td className="px-4 py-3">
+                        <div className="flex items-center justify-end gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setQrMember(member)}
+                            title="Preview & Download QR Code"
+                            aria-label={`QR Code ${member.fullName}`}
+                            className="inline-flex h-8 items-center gap-1 rounded-lg border border-accent-border bg-accent-subtle px-2.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
+                          >
+                            <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>QR</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setEditingMemberId(member.id)}
+                            title="Edit & moderasi tautan"
+                            aria-label={`Edit ${member.fullName}`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-secondary transition-colors hover:bg-canvas hover:text-ink"
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setResetMember(member)}
+                            title="Reset password"
+                            aria-label={`Reset password ${member.fullName}`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-secondary transition-colors hover:bg-canvas hover:text-ink"
+                          >
+                            <KeyRound className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isPending}
+                            onClick={() => handleDelete(member)}
+                            title="Hapus anggota"
+                            aria-label={`Hapus ${member.fullName}`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-secondary transition-colors hover:border-red-200 hover:bg-red-50 hover:text-[var(--danger)] disabled:opacity-40"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              </div>
+            </>
+          )}
+        </div>
       </main>
 
       {createOpen ? (
