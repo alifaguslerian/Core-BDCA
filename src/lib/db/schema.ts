@@ -23,6 +23,8 @@ export const linkPlatformEnum = pgEnum("link_platform", [
   "instagram",
   "linkedin",
   "x",
+  "whatsapp",
+  "phone",
   "portfolio",
   "website",
   "email",

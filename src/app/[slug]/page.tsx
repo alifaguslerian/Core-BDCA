@@ -31,6 +31,9 @@ function getReadableUrlLabel(rawUrl: string): string {
     if (rawUrl.toLowerCase().startsWith("mailto:")) {
       return rawUrl.slice(7);
     }
+    if (rawUrl.toLowerCase().startsWith("tel:")) {
+      return rawUrl.slice(4);
+    }
     const parsed = new URL(rawUrl);
     const host = parsed.hostname.replace(/^www\./, "");
     const cleanPath = parsed.pathname.replace(/\/+$/, "");
@@ -273,13 +276,16 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                 className="mt-6 space-y-2.5 border-t border-line pt-5"
               >
                 {safeLinks.map((link) => {
-                  const isMailto = link.url.toLowerCase().startsWith("mailto:");
+                  const lowerUrl = link.url.toLowerCase();
+                  const isDirectScheme =
+                    lowerUrl.startsWith("mailto:") ||
+                    lowerUrl.startsWith("tel:");
                   return (
                     <a
                       key={link.id}
                       href={link.url}
-                      target={isMailto ? undefined : "_blank"}
-                      rel={isMailto ? undefined : "noopener noreferrer"}
+                      target={isDirectScheme ? undefined : "_blank"}
+                      rel={isDirectScheme ? undefined : "noopener noreferrer"}
                       className="group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl border border-line bg-canvas/70 px-3.5 py-2.5 transition-all hover:border-accent hover:bg-surface hover:shadow-[0_8px_20px_-12px_rgba(22,79,194,0.32)] active:scale-[0.99]"
                     >
                       <span className="flex min-w-0 items-center gap-3">

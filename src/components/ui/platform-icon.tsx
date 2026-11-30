@@ -6,6 +6,8 @@ import {
   Link2,
   Linkedin,
   Mail,
+  MessageCircle,
+  Phone,
   Twitter,
 } from "lucide-react";
 import type { LinkPlatform } from "@/lib/constants";
@@ -28,6 +30,10 @@ export function PlatformIcon({
       return <Linkedin className={className} aria-hidden="true" />;
     case "x":
       return <Twitter className={className} aria-hidden="true" />;
+    case "whatsapp":
+      return <MessageCircle className={className} aria-hidden="true" />;
+    case "phone":
+      return <Phone className={className} aria-hidden="true" />;
     case "portfolio":
       return <Briefcase className={className} aria-hidden="true" />;
     case "website":

@@ -1,8 +1,14 @@
 import { z } from "zod";
-import { LINK_PLATFORMS, MEMBER_STATUSES, RESERVED_SLUGS } from "./constants";
+import {
+  LINK_PLATFORMS,
+  MEMBER_STATUSES,
+  RESERVED_SLUGS,
+  type LinkPlatform,
+} from "./constants";
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const ALLOWED_PROTOCOLS = new Set(["https:", "http:", "mailto:"]);
+const ALLOWED_PROTOCOLS = new Set(["https:", "http:", "mailto:", "tel:"]);
+const SIMPLE_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function isReservedSlug(slug: string): boolean {
   return RESERVED_SLUGS.has(slug.trim().toLowerCase());
@@ -17,6 +23,51 @@ export function isSafeUrl(rawUrl: string): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * Normalizes user-friendly inputs for email, WhatsApp, and phone numbers
+ * into safe standard URIs (mailto:, https://wa.me/..., tel:+...).
+ */
+export function normalizeLinkInput(
+  platform: LinkPlatform,
+  rawValue: string
+): string {
+  const trimmed = rawValue.trim();
+  if (!trimmed) return "";
+
+  if (platform === "email") {
+    const cleaned = trimmed.replace(/^mailto:/i, "").trim();
+    if (SIMPLE_EMAIL_REGEX.test(cleaned)) {
+      return `mailto:${cleaned}`;
+    }
+    return trimmed;
+  }
+
+  if (platform === "whatsapp") {
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    const digits = trimmed.replace(/[^\d+]/g, "").replace(/^\+/, "");
+    if (!digits) return trimmed;
+    const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
+    if (/^\d{8,15}$/.test(normalized)) {
+      return `https://wa.me/${normalized}`;
+    }
+    return trimmed;
+  }
+
+  if (platform === "phone") {
+    const rawPhone = trimmed.replace(/^tel:/i, "").trim();
+    const hasPlus = rawPhone.startsWith("+");
+    const digits = rawPhone.replace(/[^\d]/g, "");
+    if (!digits || digits.length < 7 || digits.length > 15) return trimmed;
+    const normalized =
+      !hasPlus && digits.startsWith("0")
+        ? `+62${digits.slice(1)}`
+        : `+${digits}`;
+    return `tel:${normalized}`;
+  }
+
+  return trimmed;
 }
 
 export const slugSchema = z
@@ -36,11 +87,11 @@ export const slugSchema = z
 export const safeUrlSchema = z
   .string()
   .trim()
-  .min(1, "URL wajib diisi.")
+  .min(1, "URL / kontak wajib diisi.")
   .max(500, "URL terlalu panjang (maksimal 500 karakter).")
   .refine(isSafeUrl, {
     message:
-      "URL harus menggunakan protokol yang valid (https://, http://, atau mailto:).",
+      "Format tidak valid. Gunakan https://, alamat email (nama@domain.com), atau nomor telepon/WhatsApp (0812...).",
   });
 
 export const loginSchema = z.object({
@@ -140,25 +191,52 @@ export const updateProfileSchema = z.object({
     .transform((v) => (v && v.length > 0 ? v : null)),
 });
 
-export const createLinkSchema = z.object({
-  platform: z.enum(LINK_PLATFORMS),
-  title: z
-    .string()
-    .trim()
-    .min(1, "Judul tautan wajib diisi.")
-    .max(60, "Judul tautan maksimal 60 karakter."),
-  url: safeUrlSchema,
-  isVisible: z.boolean().optional().default(true),
-});
+export const createLinkSchema = z
+  .object({
+    platform: z.enum(LINK_PLATFORMS),
+    title: z
+      .string()
+      .trim()
+      .min(1, "Judul tautan wajib diisi.")
+      .max(60, "Judul tautan maksimal 60 karakter."),
+    url: z.string().trim().min(1, "URL / kontak wajib diisi."),
+    isVisible: z.boolean().optional().default(true),
+  })
+  .transform((data) => ({
+    ...data,
+    url: normalizeLinkInput(data.platform, data.url),
+  }))
+  .pipe(
+    z.object({
+      platform: z.enum(LINK_PLATFORMS),
+      title: z.string(),
+      url: safeUrlSchema,
+      isVisible: z.boolean(),
+    })
+  );
 
-export const updateLinkSchema = z.object({
-  id: z.string().uuid("ID tautan tidak valid."),
-  platform: z.enum(LINK_PLATFORMS),
-  title: z
-    .string()
-    .trim()
-    .min(1, "Judul tautan wajib diisi.")
-    .max(60, "Judul tautan maksimal 60 karakter."),
-  url: safeUrlSchema,
-  isVisible: z.boolean().optional(),
-});
+export const updateLinkSchema = z
+  .object({
+    id: z.string().uuid("ID tautan tidak valid."),
+    platform: z.enum(LINK_PLATFORMS),
+    title: z
+      .string()
+      .trim()
+      .min(1, "Judul tautan wajib diisi.")
+      .max(60, "Judul tautan maksimal 60 karakter."),
+    url: z.string().trim().min(1, "URL / kontak wajib diisi."),
+    isVisible: z.boolean().optional(),
+  })
+  .transform((data) => ({
+    ...data,
+    url: normalizeLinkInput(data.platform, data.url),
+  }))
+  .pipe(
+    z.object({
+      id: z.string().uuid(),
+      platform: z.enum(LINK_PLATFORMS),
+      title: z.string(),
+      url: safeUrlSchema,
+      isVisible: z.boolean().optional(),
+    })
+  );

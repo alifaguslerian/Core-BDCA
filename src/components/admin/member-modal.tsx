@@ -12,6 +12,7 @@ import {
   LINK_PLATFORMS,
   MEMBER_STATUSES,
   PLATFORM_LABELS,
+  PLATFORM_URL_PLACEHOLDERS,
   STATUS_LABELS,
   SUGGESTED_DIVISIONS,
   type LinkPlatform,
@@ -567,11 +568,11 @@ export function MemberModal({
                 className="h-9 rounded-md border border-line bg-surface px-2.5 text-xs text-ink placeholder:text-ink-muted sm:col-span-3"
               />
               <input
-                type="url"
+                type="text"
                 required
                 value={newUrl}
                 onChange={(e) => setNewUrl(e.target.value)}
-                placeholder="https://..."
+                placeholder={PLATFORM_URL_PLACEHOLDERS[newPlatform]}
                 className="h-9 rounded-md border border-line bg-surface px-2.5 font-mono text-xs text-ink placeholder:font-sans placeholder:text-ink-muted sm:col-span-4"
               />
               <button

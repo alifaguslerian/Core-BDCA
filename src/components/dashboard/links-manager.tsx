@@ -23,6 +23,7 @@ import {
 import {
   LINK_PLATFORMS,
   PLATFORM_LABELS,
+  PLATFORM_URL_PLACEHOLDERS,
   type LinkPlatform,
 } from "@/lib/constants";
 import { PlatformIcon } from "@/components/ui/platform-icon";
@@ -207,17 +208,14 @@ export function LinksManager({ links, onStatusChange }: LinksManagerProps) {
             required
             value={newUrl}
             onChange={(e) => setNewUrl(e.target.value)}
-            placeholder="https://... atau mailto:..."
-            aria-label="URL tautan"
+            placeholder={PLATFORM_URL_PLACEHOLDERS[newPlatform]}
+            aria-label="URL atau kontak tautan"
             className="h-10 rounded-md border border-line bg-surface px-3 font-mono text-xs text-ink placeholder:font-sans placeholder:text-ink-muted sm:col-span-5"
           />
         </div>
         <div className="mt-3 flex items-center justify-between gap-2">
           <p className="text-xs text-ink-muted">
-            Hanya mengizinkan protokol{" "}
-            <code className="font-mono">https://</code>,{" "}
-            <code className="font-mono">http://</code>, atau{" "}
-            <code className="font-mono">mailto:</code>.
+            Bisa langsung isi alamat email, nomor WA/HP (<code className="font-mono">0812...</code>), atau URL <code className="font-mono">https://</code>.
           </p>
           <button
             type="submit"
@@ -279,6 +277,7 @@ export function LinksManager({ links, onStatusChange }: LinksManagerProps) {
                         required
                         value={editUrl}
                         onChange={(e) => setEditUrl(e.target.value)}
+                        placeholder={PLATFORM_URL_PLACEHOLDERS[editPlatform]}
                         aria-label="Edit URL"
                         className="h-9 rounded-md border border-line bg-surface px-2.5 font-mono text-xs text-ink sm:col-span-5"
                       />
