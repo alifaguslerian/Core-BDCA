@@ -137,24 +137,11 @@ export async function generateMetadata({
       url: canonicalUrl,
       title: `${name} — BDCA Core`,
       description,
-      ...(member.avatarUrl
-        ? {
-            images: [
-              {
-                url: member.avatarUrl,
-                width: 400,
-                height: 400,
-                alt: name,
-              },
-            ],
-          }
-        : {}),
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: `${name} — BDCA Core`,
       description,
-      ...(member.avatarUrl ? { images: [member.avatarUrl] } : {}),
     },
   };
 }
