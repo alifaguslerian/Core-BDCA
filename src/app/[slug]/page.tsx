@@ -48,44 +48,40 @@ async function getPublicMemberBySlug(rawSlug: string) {
     return null;
   }
 
-  try {
-    const db = getDb();
-    const member = await db.query.users.findFirst({
-      where: and(eq(users.slug, slug), eq(users.role, "member")),
-      columns: {
-        slug: true,
-        fullName: true,
-        displayName: true,
-        division: true,
-        position: true,
-        batch: true,
-        status: true,
-        bio: true,
-        avatarUrl: true,
-      },
-      with: {
-        links: {
-          where: eq(memberLinks.isVisible, true),
-          orderBy: [asc(memberLinks.sortOrder), asc(memberLinks.createdAt)],
-          columns: {
-            id: true,
-            platform: true,
-            title: true,
-            url: true,
-          },
+  const db = getDb();
+  const member = await db.query.users.findFirst({
+    where: and(eq(users.slug, slug), eq(users.role, "member")),
+    columns: {
+      id: true,
+      slug: true,
+      fullName: true,
+      displayName: true,
+      division: true,
+      position: true,
+      batch: true,
+      status: true,
+      bio: true,
+      avatarUrl: true,
+    },
+    with: {
+      links: {
+        where: eq(memberLinks.isVisible, true),
+        orderBy: [asc(memberLinks.sortOrder), asc(memberLinks.createdAt)],
+        columns: {
+          id: true,
+          platform: true,
+          title: true,
+          url: true,
         },
       },
-    });
+    },
+  });
 
-    if (!member || member.status === "inactive") {
-      return null;
-    }
-
-    return member;
-  } catch (error) {
-    console.error("[ProfilePage] Failed to query member:", error);
+  if (!member || member.status === "inactive") {
     return null;
   }
+
+  return member;
 }
 
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {

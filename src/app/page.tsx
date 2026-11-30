@@ -15,34 +15,29 @@ async function getPublicMembers(): Promise<PublicDirectoryMember[]> {
     return [];
   }
 
-  try {
-    const db = getDb();
-    const rows = await db.query.users.findMany({
-      where: and(
-        eq(users.role, "member"),
-        inArray(users.status, ["active", "alumni"])
-      ),
-      orderBy: [asc(users.division), asc(users.fullName)],
-      columns: {
-        slug: true,
-        fullName: true,
-        displayName: true,
-        division: true,
-        position: true,
-        batch: true,
-        status: true,
-        avatarUrl: true,
-      },
-    });
+  const db = getDb();
+  const rows = await db.query.users.findMany({
+    where: and(
+      eq(users.role, "member"),
+      inArray(users.status, ["active", "alumni"])
+    ),
+    orderBy: [asc(users.division), asc(users.fullName)],
+    columns: {
+      slug: true,
+      fullName: true,
+      displayName: true,
+      division: true,
+      position: true,
+      batch: true,
+      status: true,
+      avatarUrl: true,
+    },
+  });
 
-    return rows.filter(
-      (row): row is PublicDirectoryMember =>
-        row.status === "active" || row.status === "alumni"
-    );
-  } catch (error) {
-    console.error("[DirectoryPage] Failed to load members:", error);
-    return [];
-  }
+  return rows.filter(
+    (row): row is PublicDirectoryMember =>
+      row.status === "active" || row.status === "alumni"
+  );
 }
 
 export default async function HomePage() {
