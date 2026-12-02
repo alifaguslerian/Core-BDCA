@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { and, asc, eq, inArray } from "drizzle-orm";
-import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getMemberPublicUrl } from "@/lib/constants";
 import { getDb, isDatabaseConfigured } from "@/lib/db";
 import { memberLinks, users } from "@/lib/db/schema";
 import { isReservedSlug, isSafeUrl } from "@/lib/validation";
+import { BdcaGlobeMark, BdcaGlobeWatermark } from "@/components/ui/bdca-mark";
 import { MemberAvatar } from "@/components/ui/member-avatar";
 import { PlatformIcon } from "@/components/ui/platform-icon";
 
@@ -180,47 +181,102 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
         </div>
 
         {/* Official BDCA Core Member Card */}
-        <article className="overflow-hidden rounded-[22px] border border-line bg-surface shadow-[0_18px_44px_-22px_rgba(16,27,49,0.2)]">
-          {/* Branded BDCA Header Band */}
+        <article className="overflow-hidden rounded-[26px] border border-slate-900/10 bg-surface shadow-[0_28px_60px_-18px_rgba(6,16,36,0.22),0_4px_14px_-2px_rgba(15,23,42,0.05)]">
+          {/* Branded Midnight Sapphire Header (Opsi 2) */}
           <div
-            className="relative px-5 pb-14 pt-5 text-white"
+            className="relative overflow-hidden px-5 pb-16 pt-5 text-white"
             style={{
               background:
-                "linear-gradient(132deg, #0c1d3e 0%, #13397a 58%, #07648a 100%)",
+                "linear-gradient(135deg, #061024 0%, #0A2352 52%, #0A4D68 100%)",
+              boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.18)",
             }}
           >
-            <div className="flex items-center justify-between gap-2">
+            {/* Subtle Micro-Dot Matrix */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(148, 197, 255, 0.18) 1px, transparent 1px)",
+                backgroundSize: "16px 16px",
+                maskImage: "linear-gradient(to left, rgba(0,0,0,0.9), transparent 78%)",
+                WebkitMaskImage:
+                  "linear-gradient(to left, rgba(0,0,0,0.9), transparent 78%)",
+              }}
+            />
+
+            {/* Engraved Wireframe Globe Watermark */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-14 text-sky-300 opacity-[0.16]"
+            >
+              <BdcaGlobeWatermark className="h-[250px] w-[250px]" />
+            </div>
+
+            <div className="relative z-10 flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <img
-                  src="/logo-mark.webp"
-                  alt="Logo BDCA"
-                  width={32}
-                  height={32}
-                  decoding="async"
-                  className="h-8 w-8 rounded-full border border-white/25 bg-white object-contain p-0.5 shadow-sm"
-                />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white p-0.5 shadow-[0_0_0_1px_rgba(255,255,255,0.35),0_8px_18px_rgba(0,0,0,0.35)]">
+                  <img
+                    src="/logo-mark.webp"
+                    alt="Logo BDCA"
+                    width={32}
+                    height={32}
+                    decoding="async"
+                    className="h-full w-full rounded-[9px] object-contain"
+                  />
+                </div>
                 <div className="leading-tight">
-                  <span className="block text-[11px] font-bold tracking-[0.14em] text-white">
+                  <span className="block text-[10px] font-extrabold tracking-[0.1em] text-slate-50 sm:text-[11px] sm:tracking-[0.14em]">
                     BINA DARMA CYBER ARMY
                   </span>
-                  <span className="block text-[10px] font-medium text-sky-200/90">
+                  <span className="mt-0.5 block text-[10px] font-medium text-blue-300 sm:text-[10.5px]">
                     {member.status === "alumni"
                       ? "Alumni Core Member"
                       : "Official Core Member"}
                   </span>
                 </div>
               </div>
-              <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-blue-300/30 bg-[#061024]/55 px-2.5 py-1 text-[11px] font-semibold text-slate-100 backdrop-blur-md">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]"
+                />
                 {getShortDivisionLabel(member.division)}
               </span>
             </div>
           </div>
 
+          {/* 3px BDCA Fiber-Optic Accent Hairline (Opsi 1) */}
+          <div
+            aria-hidden="true"
+            className="h-[3px] w-full"
+            style={{
+              background:
+                "linear-gradient(90deg, #0A2352 0%, #1D4ED8 38%, #0EA5A4 68%, #22C55E 86%, #F97316 100%)",
+            }}
+          />
+
           {/* Card Content */}
-          <div className="px-5 pb-6 sm:px-6">
-            {/* Overlapping Avatar */}
-            <div className="relative z-10 -mt-12 flex flex-col items-center text-center">
-              <div className="rounded-full bg-surface p-1 shadow-[0_6px_18px_-6px_rgba(16,27,49,0.22)]">
+          <div className="relative px-5 pb-6 sm:px-6">
+            {/* Subtle Embossed Globe Watermark in Body (clipped inside its own layer so avatar never clips) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+            >
+              <div className="absolute -bottom-20 -right-16 text-slate-900 opacity-[0.04]">
+                <BdcaGlobeWatermark className="h-[250px] w-[250px]" />
+              </div>
+            </div>
+
+            {/* Overlapping Avatar + Identity */}
+            <div className="relative z-10 -mt-14 flex flex-col items-center text-center">
+              <div
+                className="rounded-full p-1 shadow-[0_0_0_1px_rgba(15,23,42,0.06),0_14px_28px_-6px_rgba(6,16,36,0.28)]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%)",
+                }}
+              >
                 <MemberAvatar
                   src={member.avatarUrl}
                   name={displayName}
@@ -229,14 +285,28 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                 />
               </div>
 
-              <div className="mt-3.5 flex items-center justify-center gap-1.5">
-                <h1 className="text-xl font-bold tracking-tight text-ink">
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <h1 className="text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
                   {displayName}
                 </h1>
-                <ShieldCheck
-                  className="h-4 w-4 shrink-0 text-accent"
-                  aria-label="Terverifikasi BDCA"
-                />
+                <span
+                  aria-label={
+                    member.status === "alumni"
+                      ? "Alumni BDCA Core"
+                      : "Anggota Resmi BDCA Core"
+                  }
+                  className="inline-flex shrink-0 items-center gap-1 rounded-[6px] px-[7px] py-[3.5px] text-[9.5px] font-extrabold leading-none tracking-[0.12em] text-slate-50 shadow-[0_2px_6px_rgba(10,35,82,0.2)]"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, #061024 0%, #0E3B82 100%)",
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-[4.5px] w-[4.5px] rounded-full bg-sky-400"
+                  />
+                  {member.status === "alumni" ? "ALUMNI" : "CORE"}
+                </span>
               </div>
 
               {showLegalName ? (
@@ -245,22 +315,37 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                 </p>
               ) : null}
 
-              <p className="mt-1 text-sm font-semibold text-accent">
+              <p className="mt-1 text-sm font-semibold text-[#0E4DA4]">
                 {member.position}
               </p>
 
               {member.bio ? (
-                <p className="mt-3.5 max-w-[34ch] text-sm leading-relaxed text-ink-secondary">
+                <p className="mt-3 max-w-[34ch] text-[13.5px] leading-relaxed text-ink-secondary">
                   {member.bio}
                 </p>
               ) : null}
+            </div>
+
+            {/* Connected Channels Header (Opsi 4) */}
+            <div className="relative z-10 mt-6 flex items-center justify-between border-b border-line/80 pb-2.5">
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                Connected Channels
+              </span>
+              <span
+                aria-hidden="true"
+                className="inline-flex items-center gap-1.5"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+              </span>
             </div>
 
             {/* Links List */}
             {safeLinks.length > 0 ? (
               <nav
                 aria-label={`Tautan ${displayName}`}
-                className="mt-6 space-y-2.5 border-t border-line pt-5"
+                className="relative z-10 mt-3 space-y-2.5"
               >
                 {safeLinks.map((link) => {
                   const lowerUrl = link.url.toLowerCase();
@@ -273,10 +358,10 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                       href={link.url}
                       target={isDirectScheme ? undefined : "_blank"}
                       rel={isDirectScheme ? undefined : "noopener noreferrer"}
-                      className="group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl border border-line bg-canvas/70 px-3.5 py-2.5 transition-all hover:border-accent hover:bg-surface hover:shadow-[0_8px_20px_-12px_rgba(22,79,194,0.32)] active:scale-[0.99]"
+                      className="group flex min-h-[58px] w-full items-center justify-between gap-3 rounded-[14px] border border-line bg-surface/95 px-3.5 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)] transition-all hover:border-[#0E4DA4] hover:bg-surface hover:shadow-[0_8px_20px_-12px_rgba(14,77,164,0.32)] active:scale-[0.99]"
                     >
-                      <span className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent-border/70 bg-accent-subtle text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+                      <span className="flex min-w-0 items-center gap-3.5">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-accent-border/70 bg-accent-subtle text-[#0E4DA4] transition-colors group-hover:bg-[#0E4DA4] group-hover:text-white">
                           <PlatformIcon
                             platform={link.platform}
                             className="h-4 w-4"
@@ -286,12 +371,12 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                           <span className="block truncate text-sm font-bold text-ink">
                             {link.title}
                           </span>
-                          <span className="block truncate font-mono text-[11px] text-ink-muted">
+                          <span className="block truncate font-mono text-[11.5px] text-ink-muted">
                             {getReadableUrlLabel(link.url)}
                           </span>
                         </span>
                       </span>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-all group-hover:bg-accent-subtle group-hover:text-accent">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-all group-hover:bg-accent-subtle group-hover:text-[#0E4DA4]">
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </a>
@@ -299,36 +384,30 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                 })}
               </nav>
             ) : (
-              <p className="mt-6 border-t border-line pt-5 text-center text-xs text-ink-muted">
+              <p className="relative z-10 mt-4 text-center text-xs text-ink-muted">
                 Belum ada tautan publik yang ditampilkan.
               </p>
             )}
           </div>
-        </article>
 
-        {/* Brand Footer */}
-        <footer className="mt-5 flex items-center justify-between px-1 text-xs text-ink-muted">
-          <div className="flex items-center gap-2">
-            <img
-              src="/logo-mark.webp"
-              alt="Logo BDCA"
-              width={20}
-              height={20}
-              decoding="async"
-              loading="lazy"
-              className="h-5 w-5 rounded-full border border-line bg-white object-contain p-0.5"
-            />
-            <span className="font-medium text-ink-secondary">BDCA Core</span>
-          </div>
-          <a
-            href="https://bidarcyberarmy.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono hover:text-accent"
-          >
-            bidarcyberarmy.org
-          </a>
-        </footer>
+          {/* Official BDCA Credential Footer Strip with Secondary Mark (Opsi 1) */}
+          <footer className="flex items-center justify-between border-t border-slate-200/75 bg-[#F8FAFD] px-5 py-3.5 sm:px-6">
+            <div className="flex items-center gap-2 text-[#0D3580]">
+              <BdcaGlobeMark className="h-[19px] w-[19px] shrink-0" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-700">
+                BDCA Core Credential
+              </span>
+            </div>
+            <a
+              href="https://bidarcyberarmy.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[10.5px] font-semibold tracking-[0.02em] text-slate-600 transition-colors hover:text-[#0E4DA4]"
+            >
+              bidarcyberarmy.org
+            </a>
+          </footer>
+        </article>
       </main>
     </div>
   );
