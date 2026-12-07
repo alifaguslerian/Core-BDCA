@@ -89,6 +89,11 @@ export function AdminWorkspace({
     router.refresh();
   }
 
+  function handleBulkQrDownload(format: "svg" | "png") {
+    setBulkQrOpen(false);
+    window.location.assign(`/api/qr/bulk?format=${format}`);
+  }
+
   function handleDelete(member: AdminMemberDTO) {
     const confirmed = window.confirm(
       `Hapus permanen anggota "${member.fullName}" (/${member.slug}) beserta seluruh tautannya?`
@@ -196,11 +201,11 @@ export function AdminWorkspace({
                       role="menu"
                       className="absolute right-0 z-30 mt-2 w-60 overflow-hidden rounded-xl border border-line bg-surface p-1.5 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.22)]"
                     >
-                      <a
+                      <button
+                        type="button"
                         role="menuitem"
-                        href="/api/qr/bulk?format=svg"
-                        onClick={() => setBulkQrOpen(false)}
-                        className="flex flex-col rounded-lg px-3 py-2 text-left transition-colors hover:bg-subtle"
+                        onClick={() => handleBulkQrDownload("svg")}
+                        className="flex w-full flex-col rounded-lg px-3 py-2 text-left transition-colors hover:bg-subtle"
                       >
                         <span className="text-xs font-bold text-ink">
                           Unduh ZIP — SVG (Vektor)
@@ -208,12 +213,12 @@ export function AdminWorkspace({
                         <span className="text-[11px] text-ink-muted">
                           Tajam untuk cetak lanyard / percetakan
                         </span>
-                      </a>
-                      <a
+                      </button>
+                      <button
+                        type="button"
                         role="menuitem"
-                        href="/api/qr/bulk?format=png"
-                        onClick={() => setBulkQrOpen(false)}
-                        className="flex flex-col rounded-lg px-3 py-2 text-left transition-colors hover:bg-subtle"
+                        onClick={() => handleBulkQrDownload("png")}
+                        className="flex w-full flex-col rounded-lg px-3 py-2 text-left transition-colors hover:bg-subtle"
                       >
                         <span className="text-xs font-bold text-ink">
                           Unduh ZIP — PNG (1024px)
@@ -221,7 +226,7 @@ export function AdminWorkspace({
                         <span className="text-[11px] text-ink-muted">
                           Gambar resolusi tinggi siap pakai
                         </span>
-                      </a>
+                      </button>
                     </div>
                   </>
                 ) : null}
