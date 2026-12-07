@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
       bodySizeLimit: "2mb",
+      allowedOrigins: ["core.bidarcyberarmy.org", "core-bdca.vercel.app"],
     },
   },
   poweredByHeader: false,
