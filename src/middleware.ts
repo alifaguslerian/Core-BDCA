@@ -26,7 +26,7 @@ export async function middleware(request: NextRequest) {
       if (hasCloudflareAccessSso(request)) {
         const ssoUrl = new URL("/api/auth/cloudflare", request.url);
         ssoUrl.searchParams.set("next", pathname);
-        return NextResponse.redirect(ssoUrl);
+        return NextResponse.rewrite(ssoUrl);
       }
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("next", pathname);
@@ -43,7 +43,7 @@ export async function middleware(request: NextRequest) {
       if (hasCloudflareAccessSso(request)) {
         const ssoUrl = new URL("/api/auth/cloudflare", request.url);
         ssoUrl.searchParams.set("next", pathname);
-        return NextResponse.redirect(ssoUrl);
+        return NextResponse.rewrite(ssoUrl);
       }
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("next", pathname);
@@ -63,7 +63,7 @@ export async function middleware(request: NextRequest) {
       if (nextParam) {
         ssoUrl.searchParams.set("next", nextParam);
       }
-      return NextResponse.redirect(ssoUrl);
+      return NextResponse.rewrite(ssoUrl);
     }
   }
 
