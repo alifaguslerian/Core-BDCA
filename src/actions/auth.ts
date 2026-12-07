@@ -9,6 +9,7 @@ import {
   setSessionCookie,
   verifyPassword,
 } from "@/lib/auth";
+import { getCloudflareLogoutUrl } from "@/lib/cloudflare-access";
 import { loginSchema } from "@/lib/validation";
 
 export interface LoginActionState {
@@ -78,5 +79,9 @@ export async function loginAction(
 
 export async function logoutAction(): Promise<void> {
   await clearSessionCookie();
+  const cfLogoutUrl = getCloudflareLogoutUrl();
+  if (cfLogoutUrl) {
+    redirect(cfLogoutUrl);
+  }
   redirect("/login");
 }

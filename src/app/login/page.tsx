@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ShieldCheck } from "lucide-react";
+import {
+  getCloudflareLogoutUrl,
+  isCloudflareAccessEnabled,
+} from "@/lib/cloudflare-access";
 import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
@@ -9,7 +13,41 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function LoginPage() {
+interface LoginPageProps {
+  searchParams: Promise<{ cf_error?: string; email?: string }>;
+}
+
+function getCloudflareErrorMessage(
+  code: string | undefined,
+  email: string | undefined
+): string | null {
+  if (!code) return null;
+  if (code === "not_registered") {
+    return email
+      ? `Email "${email}" terverifikasi di Cloudflare Access, tetapi belum terdaftar di database BDCA Core. Hubungi admin BDCA untuk menyamakan email akun.`
+      : "Email Cloudflare Access Anda belum terdaftar di database BDCA Core. Hubungi admin BDCA.";
+  }
+  if (code === "inactive") {
+    return "Akun Anda berstatus tidak aktif di BDCA Core. Hubungi admin BDCA untuk informasi lebih lanjut.";
+  }
+  if (code === "invalid_token") {
+    return "Sesi Cloudflare Access tidak valid atau sudah kedaluwarsa. Silakan login ulang melalui Cloudflare.";
+  }
+  if (code === "missing_token") {
+    return "Token Cloudflare Access tidak ditemukan pada permintaan ini.";
+  }
+  return null;
+}
+
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const params = await searchParams;
+  const cfEnabled = isCloudflareAccessEnabled();
+  const cfLogoutUrl = getCloudflareLogoutUrl();
+  const cfErrorMessage = getCloudflareErrorMessage(
+    params.cf_error,
+    params.email
+  );
+
   return (
     <main className="bdca-backdrop flex min-h-dvh flex-col items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
@@ -50,6 +88,31 @@ export default function LoginPage() {
           </div>
 
           <div className="p-6">
+            {cfErrorMessage ? (
+              <div
+                role="alert"
+                className="mb-5 rounded-xl border border-[var(--status-inactive-border)] bg-[var(--status-inactive-bg)] p-3.5 text-xs leading-relaxed text-[var(--status-inactive-text)]"
+              >
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <div className="space-y-2">
+                    <p className="font-medium">{cfErrorMessage}</p>
+                    {cfLogoutUrl ? (
+                      <a
+                        href={cfLogoutUrl}
+                        className="inline-flex items-center font-semibold underline hover:opacity-80"
+                      >
+                        Keluar &amp; ganti akun Cloudflare →
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            ) : null}
+
             <LoginForm />
 
             <div className="mt-5 rounded-xl border border-line bg-canvas p-3.5">
@@ -59,16 +122,37 @@ export default function LoginPage() {
                   aria-hidden="true"
                 />
                 <p>
-                  <strong className="font-semibold text-ink">
-                    Pemisahan akses otomatis:
-                  </strong>{" "}
-                  akun <strong>Admin</strong> masuk ke{" "}
-                  <code className="font-mono text-[11px] text-accent">/admin</code>
-                  , sedangkan akun <strong>Anggota</strong> masuk ke{" "}
-                  <code className="font-mono text-[11px] text-accent">
-                    /dashboard
-                  </code>
-                  . Hubungi admin jika lupa password.
+                  {cfEnabled ? (
+                    <>
+                      <strong className="font-semibold text-ink">
+                        Cloudflare Zero Trust SSO aktif:
+                      </strong>{" "}
+                      akses melalui domain resmi otomatis masuk ke{" "}
+                      <code className="font-mono text-[11px] text-accent">
+                        /admin
+                      </code>{" "}
+                      atau{" "}
+                      <code className="font-mono text-[11px] text-accent">
+                        /dashboard
+                      </code>{" "}
+                      sesuai email akun masing-masing.
+                    </>
+                  ) : (
+                    <>
+                      <strong className="font-semibold text-ink">
+                        Pemisahan akses otomatis:
+                      </strong>{" "}
+                      akun <strong>Admin</strong> masuk ke{" "}
+                      <code className="font-mono text-[11px] text-accent">
+                        /admin
+                      </code>
+                      , sedangkan akun <strong>Anggota</strong> masuk ke{" "}
+                      <code className="font-mono text-[11px] text-accent">
+                        /dashboard
+                      </code>
+                      . Hubungi admin jika lupa password.
+                    </>
+                  )}
                 </p>
               </div>
             </div>
