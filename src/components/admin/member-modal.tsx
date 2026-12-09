@@ -509,6 +509,7 @@ export function MemberModal({
                     <div className="flex min-w-0 items-center gap-2.5">
                       <PlatformIcon
                         platform={link.platform}
+                        url={link.url}
                         className="h-4 w-4 shrink-0 text-ink-secondary"
                       />
                       <div className="min-w-0">

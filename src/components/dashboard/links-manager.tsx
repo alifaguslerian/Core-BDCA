@@ -314,7 +314,11 @@ export function LinksManager({ links, onStatusChange }: LinksManagerProps) {
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-canvas text-ink-secondary">
-                    <PlatformIcon platform={link.platform} className="h-4 w-4" />
+                    <PlatformIcon
+                      platform={link.platform}
+                      url={link.url}
+                      className="h-4 w-4"
+                    />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">

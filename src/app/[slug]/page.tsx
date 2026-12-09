@@ -364,7 +364,8 @@ export default async function MemberProfilePage({ params }: ProfilePageProps) {
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-accent-border/70 bg-accent-subtle text-[#0E4DA4] transition-colors group-hover:bg-[#0E4DA4] group-hover:text-white">
                           <PlatformIcon
                             platform={link.platform}
-                            className="h-4 w-4"
+                            url={link.url}
+                            className="h-[18px] w-[18px]"
                           />
                         </span>
                         <span className="min-w-0 text-left">
